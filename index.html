@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17121d">
+<title>Moon Fae | Comunidad Oficial</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --pink: #e9b9ce;
+  --purple: #aa91c5;
+  --silver: #e9e2ed;
+  --dark: #17121d;
+  --card: #29222f;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 7%;
+  background: rgba(23,18,29,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #ffffff16;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--pink);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  margin-left: 17px;
+}
+
+nav a:hover { color: var(--pink); }
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  background:
+    linear-gradient(180deg,rgba(20,14,26,.35),#17121d),
+    url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1800&q=85')
+    center/cover;
+}
+
+.hero-content { max-width: 750px; }
+
+.eyebrow {
+  color: var(--pink);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(65px, 12vw, 115px);
+  line-height: .9;
+  letter-spacing: 5px;
+  text-shadow: 0 5px 30px #000;
+}
+
+.hero h2 {
+  margin-top: 24px;
+  font-size: clamp(18px, 4vw, 27px);
+  font-weight: 400;
+  color: var(--pink);
+}
+
+.hero p {
+  max-width: 550px;
+  margin: 18px auto 30px;
+  color: #eee4ed;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 13px 26px;
+  border-radius: 30px;
+  background: linear-gradient(120deg,#d9a8c0,#a48cbd);
+  color: #241927;
+  font-weight: 600;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #d9a8c044;
+}
+
+section {
+  padding: 85px 7%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 43px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  text-align: center;
+  color: #bcb0c1;
+  font-size: 12px;
+  margin-bottom: 42px;
+  line-height: 1.8;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: linear-gradient(145deg,#302838,#211b27);
+  border: 1px solid #ffffff20;
+  padding: 30px 24px;
+  border-radius: 19px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--pink);
+}
+
+.number {
+  color: var(--pink);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.card h3 {
+  font-family: 'Cormorant Garamond',serif;
+  font-size: 27px;
+  margin: 13px 0;
+}
+
+.card p {
+  color: #c8bdca;
+  font-size: 12px;
+  line-height: 1.9;
+  min-height: 70px;
+}
+
+.card .btn { margin-top: 20px; }
+
+.about {
+  background: linear-gradient(135deg,#302537,#1d1723);
+  border-radius: 25px;
+  text-align: center;
+  padding: 55px 25px;
+  border: 1px solid #ffffff17;
+}
+
+.about p {
+  color: #d0c4d2;
+  max-width: 650px;
+  margin: 20px auto;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.benefit {
+  padding: 23px 15px;
+  border-radius: 15px;
+  background: #ffffff09;
+  color: var(--silver);
+  font-size: 12px;
+}
+
+.benefit span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.social {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 15px;
+}
+
+.social a {
+  display: block;
+  padding: 22px;
+  border: 1px solid #ffffff20;
+  border-radius: 15px;
+  background: var(--card);
+  color: white;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.social a:hover {
+  border-color: var(--pink);
+  transform: translateY(-4px);
+}
+
+.social small {
+  display: block;
+  color: var(--pink);
+  margin-top: 7px;
+}
+
+footer {
+  text-align: center;
+  padding: 45px 20px;
+  background: #100d15;
+  border-top: 1px solid #ffffff16;
+}
+
+footer h2 {
+  font-family: 'Cormorant Garamond',serif;
+  color: var(--pink);
+  letter-spacing: 4px;
+}
+
+footer p {
+  color: #9e91a4;
+  font-size: 10px;
+  margin-top: 13px;
+}
+
+@media(max-width:600px) {
+  nav { padding: 15px 5%; }
+  nav a { font-size: 10px; margin-left: 9px; }
+  .logo { font-size: 20px; }
+  section { padding: 65px 6%; }
+  .hero { min-height: 530px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">✿ MOON FAE</div>
+  <div>
+    <a href="#inicio">Inicio</a>
+    <a href="#grupos">Grupos</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">BIENVENIDOS A NUESTRA COMUNIDAD</div>
+    <h1>MOON FAE</h1>
+    <h2>Una comunidad, una familia.</h2>
+    <p>
+      Descubre un espacio donde la conexión, el apoyo
+      y el crecimiento se unen para crear algo especial.
+      ¡Forma parte de nuestra comunidad!
+    </p>
+    <a href="#grupos" class="btn">DESCUBRIR GRUPOS</a>
+  </div>
+</header>
+
+<section id="grupos">
+  <h2 class="section-title">Nuestros accesos</h2>
+  <p class="section-sub">
+    Selecciona tu espacio y forma parte de Moon Fae.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="number">01 · ADMINISTRACIÓN</div>
+      <h3>Test de Admins</h3>
+      <p>
+        Accede al espacio de selección y administración
+        de nuestra comunidad.
+      </p>
+      <a class="btn"
+      href="https://chat.whatsapp.com/Cmb4mTNjCIu81Cl0PeZIu8?s=cl&p=a&iam=2"
+      target="_blank">ACCEDER</a>
+    </div>
+
+    <div class="card">
+      <div class="number">02 · DIRECCIÓN</div>
+      <h3>Test de CEO's</h3>
+      <p>
+        Conoce nuestro espacio destinado a los CEO's
+        de Moon Fae.
+      </p>
+      <a class="btn"
+      href="https://chat.whatsapp.com/LWSKntV2skd1bNWpBGWUuy?s=cl&p=a&iam=2"
+      target="_blank">ACCEDER</a>
+    </div>
+
+    <div class="card">
+      <div class="number">03 · COMUNIDAD</div>
+      <h3>Hype Fae 01</h3>
+      <p>Únete a nuestro primer grupo de Hypes.</p>
+      <a class="btn"
+      href="https://chat.whatsapp.com/KiP7R7Ohyj8LPswAcDewNf?s=cl&p=a&mlu=0"
+      target="_blank">UNIRME</a>
+    </div>
+
+    <div class="card">
+      <div class="number">04 · COMUNIDAD</div>
+      <h3>Hype Fae 02</h3>
+      <p>Conecta y comparte apoyo con otros miembros.</p>
+      <a class="btn"
+      href="https://chat.whatsapp.com/K2mj9xzBmPC0A0WZcBiTCw?s=cl&p=a&mlu=0"
+      target="_blank">UNIRME</a>
+    </div>
+
+    <div class="card">
+      <div class="number">05 · COMUNIDAD</div>
+      <h3>Hype Fae 03</h3>
+      <p>Forma parte de nuestro tercer grupo de Hypes.</p>
+      <a class="btn"
+      href="https://chat.whatsapp.com/D9pX7vq6XNA82UhMdhOH7R?s=cl&p=a&mlu=0"
+      target="_blank">UNIRME</a>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="about">
+    <div class="eyebrow">CONOCE NUESTRA COMUNIDAD</div>
+    <h2 class="section-title">¿Qué es Moon Fae?</h2>
+    <p>
+      Somos una comunidad enfocada en conectar personas,
+      compartir apoyo y crear oportunidades de crecimiento.
+      Aquí cada integrante puede encontrar un espacio
+      para participar, colaborar y formar nuevas conexiones.
+    </p>
+
+    <div class="benefits">
+      <div class="benefit"><span>✧</span>Haz crecer tu cuenta.</div>
+      <div class="benefit"><span>❀</span>Conoce nuevos creadores.</div>
+      <div class="benefit"><span>♡</span>Apoya y recibe apoyo.</div>
+      <div class="benefit"><span>✦</span>Participa en dinámicas.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <h2 class="section-title">Conecta con nosotros</h2>
+  <p class="section-sub">
+    Encuentra nuestras redes y medios oficiales.
+  </p>
+
+  <div class="social">
+
+    <a href="https://www.instagram.com/its.moon_fae?fqnt=MXY2cDh0dzhoenh6Yw=="
+    target="_blank">
+      Instagram
+      <small>@its.moon_fae</small>
+    </a>
+
+    <a href="https://whatsapp.com/channel/0029Vb8bYG03wtbG0XWvfL2s"
+    target="_blank">
+      Canal de WhatsApp
+      <small>Sigue nuestras novedades</small>
+    </a>
+
+    <a href="mailto:moonfaae.oficial@gmail.com">
+      Correo electrónico
+      <small>moonfaae.oficial@gmail.com</small>
+    </a>
+
+    <a href="https://wa.me/524941162878"
+    target="_blank">
+      Contacto WhatsApp
+      <small>Comunícate con nosotros</small>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <h2>✿ MOON FAE ✿</h2>
+  <p>UNA COMUNIDAD PARA CRECER Y CONECTAR.</p>
+  <p>© 2025 MOON FAE · TODOS LOS DERECHOS RESERVADOS</p>
+</footer>
+
+</body>
+</html>
